@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Coworking</string>
+
+    <string name="auth_title_login">Вход</string>
+    <string name="auth_title_register">Регистрация</string>
+    <string name="auth_button_login">Войти</string>
+    <string name="auth_button_register">Зарегистрироваться</string>
+    <string name="auth_toggle_to_register">Нет аккаунта? Зарегистрироваться</string>
+    <string name="auth_toggle_to_login">Уже есть аккаунт? Войти</string>
+</resources>

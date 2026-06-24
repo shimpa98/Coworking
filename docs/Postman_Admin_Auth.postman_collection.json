@@ -1,0 +1,62 @@
+{
+  "info": {
+    "name": "Coworking — токен админа (простой)",
+    "description": "1) Вход  2) Профиль без токена  3) Профиль с токеном",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "url", "value": "https://kiwikbovdphughrydyol.supabase.co" },
+    { "key": "key", "value": "sb_publishable_ZLO-8jbcfTzowoyp2yZ3EQ_eZSbz10M" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Вход",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var t = pm.response.json().access_token;",
+              "if (t) pm.collectionVariables.set('token', t);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "apikey", "value": "{{key}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"admin@test.ru\",\"password\":\"123456\"}"
+        },
+        "url": "{{url}}/auth/v1/token?grant_type=password"
+      }
+    },
+    {
+      "name": "2. Без токена",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "apikey", "value": "{{key}}" }
+        ],
+        "url": "{{url}}/auth/v1/user"
+      }
+    },
+    {
+      "name": "3. С токеном",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "apikey", "value": "{{key}}" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{url}}/auth/v1/user"
+      }
+    }
+  ]
+}
